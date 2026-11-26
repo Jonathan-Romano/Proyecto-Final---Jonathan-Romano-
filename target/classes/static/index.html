@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión - TechLab</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="banner">
+        <h1>=================================== SISTEMA DE GESTIÓN - TECHLAB ==================================</h1>
+        <div class="user-bar">
+            <span>Usuario activo ID: <input type="number" id="usuarioActivoId" value="5" min="1"></span>
+            <button onclick="cerrarSesion()" class="btn-danger">7) Salir</button>
+        </div>
+    </header>
+
+    <nav class="main-menu">
+        <button onclick="mostrarSeccion('productos')">1) Gestionar Productos</button>
+        <button onclick="mostrarSeccion('categorias')">2) Gestionar Categorías</button>
+        <button onclick="mostrarSeccion('carrito')">3) Ver Carrito (<span id="badgeCarrito">0</span>)</button>
+        <button onclick="mostrarSeccion('historial')">4 y 5) Pedidos e Historial</button>
+        <button onclick="mostrarSeccion('admin')">6) Administración (Stock)</button>
+    </nav>
+
+    <div id="notificacion" class="toast oculto"></div>
+
+    <main class="container">
+        <section id="sec-productos" class="seccion">
+            <h2>=================================== ——————— Gestión de Productos ——————— ==================================</h2>
+            <div class="sub-menu">
+                <button onclick="abrirModalProducto()">a) Agregar Producto</button>
+                <button onclick="cargarProductos()">b) Listar Productos</button>
+                <input type="text" id="busquedaInput" placeholder="c) Buscar por ID o Nombre...">
+                <button onclick="buscarProducto()">Buscar</button>
+            </div>
+
+            <div id="formProductoBox" class="card oculto">
+                <h3 id="tituloFormProducto">Nuevo Producto</h3>
+                <input type="hidden" id="prodId">
+                <div class="grid-form">
+                    <input type="text" id="prodNombre" placeholder="Nombre del producto" required>
+                    <input type="text" id="prodDescripcion" placeholder="Descripción">
+                    <input type="number" id="prodPrecio" placeholder="Precio" step="0.01" min="0" required>
+                    <select id="prodCategoria">
+                        <option value="Hardware">Hardware</option>
+                        <option value="Periféricos">Periféricos</option>
+                        <option value="Audio">Audio</option>
+                        <option value="Accesorios">Accesorios</option>
+                    </select>
+                    <input type="url" id="prodImagen" placeholder="URL de Imagen">
+                    <input type="number" id="prodStock" placeholder="Cantidad en Stock" min="0" required>
+                </div>
+                <div class="acciones-form">
+                    <button onclick="guardarProducto()" class="btn-primary">Guardar</button>
+                    <button onclick="cerrarModalProducto()">f) Volver</button>
+                </div>
+            </div>
+
+            <div id="gridProductos" class="productos-grid"></div>
+        </section>
+
+        <section id="sec-categorias" class="seccion oculto">
+            <h2>Filtrar por Categoría</h2>
+            <div id="listaCategorias" class="sub-menu"></div>
+            <div id="gridProductosCategoria" class="productos-grid"></div>
+        </section>
+
+        <section id="sec-carrito" class="seccion oculto">
+            <h2>Carrito de Compras</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Precio Unit.</th>
+                        <th>Cantidad</th>
+                        <th>Subtotal</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaCarrito"></tbody>
+            </table>
+            <div class="carrito-footer">
+                <h3>Total: $<span id="totalCarrito">0.00</span></h3>
+                <button onclick="realizarPedido()" class="btn-primary">4) Realizar Pedido</button>
+            </div>
+        </section>
+
+        <section id="sec-historial" class="seccion oculto">
+            <h2>Historial de Pedidos (Usuario #<span id="lblUsuarioHistorial">5</span>)</h2>
+            <button onclick="cargarHistorial()" class="btn-primary">Actualizar Historial</button>
+            <div id="listaPedidos" class="pedidos-lista"></div>
+        </section>
+
+        <section id="sec-admin" class="seccion oculto">
+            <h2>Administración - Alertas de Stock Bajo (≤ 5 unidades)</h2>
+            <button onclick="cargarAlertasStock()" class="btn-primary">Verificar Stock Crítico</button>
+            <div id="listaStockBajo" class="productos-grid"></div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
