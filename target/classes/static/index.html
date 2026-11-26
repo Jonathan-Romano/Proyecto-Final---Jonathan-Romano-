@@ -1,104 +1,572 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistema de Gestión - TechLab</title>
+    <title>TechLab | Sistema de Gestión & E-Commerce</title>
+    <!-- Tipografía Google Fonts Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
-    <header class="banner">
-        <h1>=================================== SISTEMA DE GESTIÓN - TECHLAB ==================================</h1>
-        <div class="user-bar">
-            <span>Usuario activo ID: <input type="number" id="usuarioActivoId" value="5" min="1"></span>
-            <button onclick="cerrarSesion()" class="btn-danger">7) Salir</button>
+    <!-- Overlay móvil para la barra lateral -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" onclick="toggleMobileSidebar(false)"></div>
+
+    <div class="app-layout">
+        <!-- BARRA LATERAL (SIDEBAR) -->
+        <aside id="sidebar" class="sidebar">
+            <div class="brand">
+                <div class="brand-logo">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                        <polyline points="2 17 12 22 22 17"></polyline>
+                        <polyline points="2 12 12 17 22 12"></polyline>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <div class="brand-title">
+                        <h2>TechLab</h2>
+                        <span class="version-tag">v1.0</span>
+                    </div>
+                    <span class="brand-subtitle">Gestión & Inventario</span>
+                </div>
+                <button class="mobile-close-btn" onclick="toggleMobileSidebar(false)" aria-label="Cerrar menú">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Navegación Principal -->
+            <nav class="nav-menu">
+                <span class="nav-section-label">MÓDULOS PRINCIPALES</span>
+                
+                <button class="nav-item active" data-tab="productos">
+                    <span class="nav-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m7.5 4.27 9 5.15"></path>
+                            <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path>
+                            <path d="m3.3 7 8.7 5 8.7-5"></path>
+                            <path d="M12 22V12"></path>
+                        </svg>
+                    </span>
+                    <span class="nav-label">Productos</span>
+                </button>
+
+                <button class="nav-item" data-tab="categorias">
+                    <span class="nav-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                            <line x1="7" y1="7" x2="7.01" y2="7"></line>
+                        </svg>
+                    </span>
+                    <span class="nav-label">Categorías</span>
+                </button>
+
+                <button class="nav-item" data-tab="carrito">
+                    <span class="nav-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="8" cy="21" r="1"></circle>
+                            <circle cx="19" cy="21" r="1"></circle>
+                            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
+                        </svg>
+                    </span>
+                    <span class="nav-label">Carrito</span>
+                    <span class="badge" id="cart-badge">0</span>
+                </button>
+
+                <button class="nav-item" data-tab="pedidos">
+                    <span class="nav-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                    </span>
+                    <span class="nav-label">Pedidos</span>
+                </button>
+
+                <button class="nav-item" data-tab="stock">
+                    <span class="nav-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 3v18h18"></path>
+                            <path d="m19 9-5 5-4-4-3 3"></path>
+                        </svg>
+                    </span>
+                    <span class="nav-label">Control de Stock</span>
+                </button>
+            </nav>
+
+            <!-- Footer de Sidebar con Selector de Usuario -->
+            <div class="sidebar-footer">
+                <div class="user-profile-card">
+                    <div class="user-avatar" id="user-avatar-initials">U1</div>
+                    <div class="user-details">
+                        <div class="user-role-row">
+                            <span class="user-name">Usuario Activo</span>
+                            <span class="online-indicator" title="Conectado"></span>
+                        </div>
+                        <div class="user-id-selector-box">
+                            <span class="user-id-prefix">ID:</span>
+                            <input type="number" id="usuario-id" value="1" min="1" max="999" onchange="cambiarUsuarioActivo()" title="Modificar ID de usuario actual">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <div class="main-wrapper">
+            <!-- Barra superior móvil -->
+            <header class="mobile-header">
+                <button class="mobile-toggle-btn" onclick="toggleMobileSidebar(true)" aria-label="Abrir menú">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+                <div class="mobile-brand">
+                    <div class="brand-logo sm">TL</div>
+                    <strong>TechLab</strong>
+                </div>
+                <button class="mobile-cart-btn" onclick="irATab('carrito')" aria-label="Ver carrito">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="8" cy="21" r="1"></circle>
+                        <circle cx="19" cy="21" r="1"></circle>
+                        <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
+                    </svg>
+                    <span class="badge" id="mobile-cart-badge">0</span>
+                </button>
+            </header>
+
+            <!-- Encabezado de Página (Topbar) -->
+            <header class="topbar">
+                <div class="topbar-info">
+                    <div class="breadcrumb" id="page-breadcrumb">Panel / Productos</div>
+                    <h1 id="page-title">Catálogo de Productos</h1>
+                    <p id="page-subtitle">Administrá el inventario, precios y disponibilidad del catálogo</p>
+                </div>
+                <div class="topbar-actions" id="topbar-actions">
+                    <!-- Botones dinámicos según sección -->
+                </div>
+            </header>
+
+            <main class="main-content">
+                <!-- CONTENEDOR DE TOASTS -->
+                <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+                <!-- ============================================== -->
+                <!-- SECCIÓN 1: PRODUCTOS                           -->
+                <!-- ============================================== -->
+                <section id="tab-productos" class="tab-section active">
+                    <!-- Fila de Estadísticas / KPIs -->
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-icon primary">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="m7.5 4.27 9 5.15"></path>
+                                    <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path>
+                                    <path d="m3.3 7 8.7 5 8.7-5"></path>
+                                    <path d="M12 22V12"></path>
+                                </svg>
+                            </div>
+                            <div class="metric-data">
+                                <span class="metric-label">Total Productos</span>
+                                <h3 class="metric-value" id="kpi-total-productos">-</h3>
+                            </div>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-icon warning">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+                                    <line x1="12" y1="9" x2="12" y2="13"></line>
+                                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                                </svg>
+                            </div>
+                            <div class="metric-data">
+                                <span class="metric-label">Stock Crítico (≤ 5)</span>
+                                <h3 class="metric-value text-warning" id="kpi-stock-bajo">-</h3>
+                            </div>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-icon success">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="8" cy="21" r="1"></circle>
+                                    <circle cx="19" cy="21" r="1"></circle>
+                                    <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
+                                </svg>
+                            </div>
+                            <div class="metric-data">
+                                <span class="metric-label">Items en Carrito</span>
+                                <h3 class="metric-value text-success" id="kpi-items-carrito">0</h3>
+                            </div>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-icon info">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                                    <line x1="7" y1="7" x2="7.01" y2="7"></line>
+                                </svg>
+                            </div>
+                            <div class="metric-data">
+                                <span class="metric-label">Categorías Activas</span>
+                                <h3 class="metric-value" id="kpi-total-categorias">-</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Barra de herramientas (Filtros, búsqueda, acciones) -->
+                    <div class="toolbar">
+                        <div class="toolbar-search-group">
+                            <div class="search-input-wrapper">
+                                <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                </svg>
+                                <input type="text" id="search-producto" placeholder="Buscar por ID o nombre..." onkeyup="if(event.key==='Enter') buscarProductos()">
+                                <button id="btn-clear-search" class="btn-clear" onclick="limpiarBusqueda()" title="Limpiar búsqueda" style="display:none">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                                    </svg>
+                                </button>
+                            </div>
+                            <button class="btn btn-secondary" onclick="buscarProductos()">Buscar</button>
+                            <button class="btn btn-ghost" onclick="cargarProductos()">Ver todos</button>
+                        </div>
+
+                        <div class="toolbar-filter-group">
+                            <div class="select-wrapper">
+                                <select id="filter-categoria" onchange="filtrarPorCategoria()">
+                                    <option value="">Todas las categorías</option>
+                                </select>
+                            </div>
+
+                            <button class="btn btn-primary" onclick="abrirModalProducto()">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                </svg>
+                                <span>Nuevo Producto</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Grilla de Productos -->
+                    <div id="productos-grid" class="products-grid"></div>
+                </section>
+
+                <!-- ============================================== -->
+                <!-- SECCIÓN 2: CATEGORÍAS                          -->
+                <!-- ============================================== -->
+                <section id="tab-categorias" class="tab-section">
+                    <div class="categories-layout">
+                        <!-- Panel Izquierdo: Crear / Asignar Categoría -->
+                        <div class="card form-panel">
+                            <div class="card-header">
+                                <div>
+                                    <h3>Registrar Nueva Categoría</h3>
+                                    <p class="card-subtitle">Asigná nuevas familias o rubros para clasificar tus productos</p>
+                                </div>
+                            </div>
+                            <form id="form-categoria" onsubmit="crearCategoria(event)">
+                                <div class="form-group">
+                                    <label for="cat-nombre">Nombre de Categoría <span class="required">*</span></label>
+                                    <input type="text" id="cat-nombre" required placeholder="Ej: Periféricos, Audio, Monitores...">
+                                </div>
+                                <div class="form-group">
+                                    <label for="cat-descripcion">Descripción corta</label>
+                                    <textarea id="cat-descripcion" rows="3" placeholder="Dispositivos de audio, auriculares y micrófonos para gaming..."></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary full-width">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                    <span>Guardar Categoría</span>
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Panel Derecho: Categorías Registradas -->
+                        <div class="card table-panel">
+                            <div class="card-header">
+                                <div>
+                                    <h3>Categorías Registradas</h3>
+                                    <p class="card-subtitle">Clasificación activa y cantidad de productos vinculados</p>
+                                </div>
+                                <span class="badge badge-neutral" id="badge-total-categorias">0 Registros</span>
+                            </div>
+                            <div class="table-container">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Categoría</th>
+                                            <th>Descripción</th>
+                                            <th>Productos</th>
+                                            <th class="text-right">Acción</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="categorias-tbody">
+                                        <!-- Generado dinámicamente -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============================================== -->
+                <!-- SECCIÓN 3: CARRITO DE COMPRAS                  -->
+                <!-- ============================================== -->
+                <section id="tab-carrito" class="tab-section">
+                    <div class="cart-layout" id="cart-content">
+                        <!-- Tabla / Lista de Productos en Carrito -->
+                        <div class="card cart-items-card">
+                            <div class="card-header">
+                                <div>
+                                    <h3>Artículos en el Carrito</h3>
+                                    <p class="card-subtitle">Revisá cantidades y existencias antes de emitir la orden</p>
+                                </div>
+                                <button class="btn btn-ghost btn-sm text-danger" onclick="vaciarCarrito()">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="3 6 5 6 21 6"></polyline>
+                                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                    </svg>
+                                    <span>Vaciar Carrito</span>
+                                </button>
+                            </div>
+                            <div class="table-container">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Producto</th>
+                                            <th>Precio Unitario</th>
+                                            <th class="text-center">Cantidad</th>
+                                            <th>Subtotal</th>
+                                            <th class="text-right">Quitar</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="carrito-tbody">
+                                        <!-- Renderizado dinámico -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Resumen del Pedido (Checkout Card) -->
+                        <div class="card cart-summary-card">
+                            <div class="card-header">
+                                <h3>Resumen del Pedido</h3>
+                            </div>
+                            <div class="summary-details">
+                                <div class="summary-row">
+                                    <span>Usuario Comprador:</span>
+                                    <strong id="summary-usuario-id">Usuario #1</strong>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Artículos totales:</span>
+                                    <strong id="summary-total-items">0 unidades</strong>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Subtotal:</span>
+                                    <span id="summary-subtotal">$0.00</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Costo de Envío:</span>
+                                    <span class="text-success font-semibold">Gratis</span>
+                                </div>
+                                <div class="summary-divider"></div>
+                                <div class="summary-total-row">
+                                    <span>Total Final:</span>
+                                    <strong class="total-price" id="carrito-total">$0.00</strong>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary btn-lg full-width mt-4" id="btn-confirmar-pedido" onclick="confirmarPedido()">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M5 12h14"></path>
+                                    <path d="m12 5 7 7-7 7"></path>
+                                </svg>
+                                <span>Confirmar Pedido</span>
+                            </button>
+                            <p class="summary-hint">El pedido descontará automáticamente el stock validado del catálogo.</p>
+                        </div>
+                    </div>
+
+                    <!-- Estado Vacío del Carrito -->
+                    <div id="carrito-empty-state" class="empty-state hidden">
+                        <div class="empty-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="8" cy="21" r="1"></circle>
+                                <circle cx="19" cy="21" r="1"></circle>
+                                <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
+                            </svg>
+                        </div>
+                        <h3>Tu carrito de compras está vacío</h3>
+                        <p>Aún no has agregado ningún producto. Explorá nuestro catálogo para comenzar tu orden.</p>
+                        <button class="btn btn-primary" onclick="irATab('productos')">Explorar Catálogo</button>
+                    </div>
+                </section>
+
+                <!-- ============================================== -->
+                <!-- SECCIÓN 4: HISTORIAL DE PEDIDOS                -->
+                <!-- ============================================== -->
+                <section id="tab-pedidos" class="tab-section">
+                    <div class="orders-toolbar">
+                        <div class="filter-pills">
+                            <button class="filter-pill active" id="btn-pedidos-usuario" onclick="cambiarModoPedidos('usuario')">
+                                Mis Pedidos (Usuario Actual)
+                            </button>
+                            <button class="filter-pill" id="btn-pedidos-todos" onclick="cambiarModoPedidos('todos')">
+                                Todos los Pedidos (Historial General)
+                            </button>
+                        </div>
+                        <button class="btn btn-secondary btn-sm" onclick="cargarPedidos()">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path>
+                                <path d="M21 3v5h-5"></path>
+                                <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path>
+                                <path d="M3 21v-5h5"></path>
+                            </svg>
+                            <span>Refrescar</span>
+                        </button>
+                    </div>
+
+                    <!-- Lista de Pedidos en Tarjetas -->
+                    <div id="pedidos-list" class="orders-list"></div>
+                </section>
+
+                <!-- ============================================== -->
+                <!-- SECCIÓN 5: CONTROL DE STOCK                    -->
+                <!-- ============================================== -->
+                <section id="tab-stock" class="tab-section">
+                    <div class="card">
+                        <div class="card-header flex-wrap">
+                            <div>
+                                <h3>Inventario y Existencias</h3>
+                                <p class="card-subtitle">Supervisá el estado del stock y ajustá unidades disponibles en tiempo real</p>
+                            </div>
+                            <div class="stock-filter-buttons">
+                                <button class="btn btn-ghost btn-sm active" id="btn-stock-all" onclick="filtrarStockVista('todos')">Todos</button>
+                                <button class="btn btn-ghost btn-sm text-warning" id="btn-stock-low" onclick="filtrarStockVista('bajo')">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+                                    </svg>
+                                    <span>Stock Crítico (≤ 5)</span>
+                                </button>
+                                <button class="btn btn-ghost btn-sm text-danger" id="btn-stock-out" onclick="filtrarStockVista('agotado')">Agotados (0)</button>
+                            </div>
+                        </div>
+
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Producto</th>
+                                        <th>Categoría</th>
+                                        <th>Estado / Disponibilidad</th>
+                                        <th>Stock Actual</th>
+                                        <th>Ajuste de Unidades</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="stock-tbody">
+                                    <!-- Renderizado dinámico -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </main>
         </div>
-    </header>
+    </div>
 
-    <nav class="main-menu">
-        <button onclick="mostrarSeccion('productos')">1) Gestionar Productos</button>
-        <button onclick="mostrarSeccion('categorias')">2) Gestionar Categorías</button>
-        <button onclick="mostrarSeccion('carrito')">3) Ver Carrito (<span id="badgeCarrito">0</span>)</button>
-        <button onclick="mostrarSeccion('historial')">4 y 5) Pedidos e Historial</button>
-        <button onclick="mostrarSeccion('admin')">6) Administración (Stock)</button>
-    </nav>
-
-    <div id="notificacion" class="toast oculto"></div>
-
-    <main class="container">
-        <section id="sec-productos" class="seccion">
-            <h2>=================================== ——————— Gestión de Productos ——————— ==================================</h2>
-            <div class="sub-menu">
-                <button onclick="abrirModalProducto()">a) Agregar Producto</button>
-                <button onclick="cargarProductos()">b) Listar Productos</button>
-                <input type="text" id="busquedaInput" placeholder="c) Buscar por ID o Nombre...">
-                <button onclick="buscarProducto()">Buscar</button>
-            </div>
-
-            <div id="formProductoBox" class="card oculto">
-                <h3 id="tituloFormProducto">Nuevo Producto</h3>
-                <input type="hidden" id="prodId">
-                <div class="grid-form">
-                    <input type="text" id="prodNombre" placeholder="Nombre del producto" required>
-                    <input type="text" id="prodDescripcion" placeholder="Descripción">
-                    <input type="number" id="prodPrecio" placeholder="Precio" step="0.01" min="0" required>
-                    <select id="prodCategoria">
-                        <option value="Hardware">Hardware</option>
-                        <option value="Periféricos">Periféricos</option>
-                        <option value="Audio">Audio</option>
-                        <option value="Accesorios">Accesorios</option>
-                    </select>
-                    <input type="url" id="prodImagen" placeholder="URL de Imagen">
-                    <input type="number" id="prodStock" placeholder="Cantidad en Stock" min="0" required>
+    <!-- ============================================== -->
+    <!-- MODAL DE PRODUCTO (NUEVO / EDICIÓN)            -->
+    <!-- ============================================== -->
+    <div id="modal-producto" class="modal-backdrop hidden" onclick="cerrarModalProductoSiBackdrop(event)">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <div>
+                    <h3 id="modal-producto-title">Nuevo Producto</h3>
+                    <p class="modal-subtitle">Completá los campos requeridos para catalogar el artículo</p>
                 </div>
-                <div class="acciones-form">
-                    <button onclick="guardarProducto()" class="btn-primary">Guardar</button>
-                    <button onclick="cerrarModalProducto()">f) Volver</button>
+                <button class="btn-close" onclick="cerrarModalProducto()" aria-label="Cerrar ventana">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <form id="form-producto" onsubmit="guardarProducto(event)">
+                <input type="hidden" id="prod-id">
+                
+                <div class="modal-body">
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label for="prod-nombre">Nombre del Producto <span class="required">*</span></label>
+                            <input type="text" id="prod-nombre" required placeholder="Ej: Teclado Mecánico Inalámbrico RGB">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prod-precio">Precio Unitario ($) <span class="required">*</span></label>
+                            <div class="input-prefix-wrapper">
+                                <span class="input-prefix">$</span>
+                                <input type="number" id="prod-precio" step="0.01" min="0" required placeholder="0.00">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prod-stock">Stock Inicial <span class="required">*</span></label>
+                            <input type="number" id="prod-stock" min="0" required placeholder="0">
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="prod-categoria">Categoría <span class="required">*</span></label>
+                            <input type="text" id="prod-categoria" list="categorias-datalist" required placeholder="Escribí o seleccioná una categoría...">
+                            <datalist id="categorias-datalist">
+                                <!-- Opciones cargadas dinámicamente -->
+                            </datalist>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="prod-descripcion">Descripción detallada</label>
+                            <textarea id="prod-descripcion" rows="3" placeholder="Características principales, especificaciones técnicas, compatibilidad..."></textarea>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="prod-imagen">URL de la Imagen (opcional)</label>
+                            <input type="url" id="prod-imagen" placeholder="https://ejemplo.com/imagenes/producto.jpg">
+                        </div>
+                    </div>
                 </div>
-            </div>
 
-            <div id="gridProductos" class="productos-grid"></div>
-        </section>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="cerrarModalProducto()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" id="btn-guardar-producto">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span>Guardar Producto</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
 
-        <section id="sec-categorias" class="seccion oculto">
-            <h2>Filtrar por Categoría</h2>
-            <div id="listaCategorias" class="sub-menu"></div>
-            <div id="gridProductosCategoria" class="productos-grid"></div>
-        </section>
-
-        <section id="sec-carrito" class="seccion oculto">
-            <h2>Carrito de Compras</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Producto</th>
-                        <th>Precio Unit.</th>
-                        <th>Cantidad</th>
-                        <th>Subtotal</th>
-                        <th>Acción</th>
-                    </tr>
-                </thead>
-                <tbody id="tablaCarrito"></tbody>
-            </table>
-            <div class="carrito-footer">
-                <h3>Total: $<span id="totalCarrito">0.00</span></h3>
-                <button onclick="realizarPedido()" class="btn-primary">4) Realizar Pedido</button>
-            </div>
-        </section>
-
-        <section id="sec-historial" class="seccion oculto">
-            <h2>Historial de Pedidos (Usuario #<span id="lblUsuarioHistorial">5</span>)</h2>
-            <button onclick="cargarHistorial()" class="btn-primary">Actualizar Historial</button>
-            <div id="listaPedidos" class="pedidos-lista"></div>
-        </section>
-
-        <section id="sec-admin" class="seccion oculto">
-            <h2>Administración - Alertas de Stock Bajo (≤ 5 unidades)</h2>
-            <button onclick="cargarAlertasStock()" class="btn-primary">Verificar Stock Crítico</button>
-            <div id="listaStockBajo" class="productos-grid"></div>
-        </section>
-    </main>
-
+    <!-- LÓGICA DE APLICACIÓN -->
     <script src="app.js"></script>
 </body>
+
 </html>
